@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 const sans = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -31,7 +31,7 @@ const themeScript = `try{var t=localStorage.getItem("ftc-theme");if(!t){t=window
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={sans.variable} style={{ ["--font-serif" as string]: "var(--font-sans)" }} suppressHydrationWarning>
+    <html lang="en-US" className={sans.variable} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

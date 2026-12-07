@@ -7,8 +7,8 @@ export default function DoneChip({ cid, total }: { cid: number; total: number })
   const n = doneCount(p, cid, total);
   if (!n) return null;
   return (
-    <span className="done-chip">
-      <b>✓ {n} of {total} lessons done</b>
+    <span className="font-bold text-brand-d">
+      ✓ {n} of {total} lessons done
     </span>
   );
 }

@@ -1,12 +1,14 @@
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import { btnPrimary, prose } from "@/lib/ui";
 export default function PrivacyView() {
   return (
     <>
-  <section className="block">
-    <div className="wrap prose">
-      <span className="tag">Legal</span>
-      <h2 style={{ marginTop: "12px" }}>Privacy Policy</h2>
-      <p className="muted">Last updated: December 5, 2026. This policy describes what FreeTechCourses.com collects and why. It is written in plain language on purpose.</p>
+  <PageHero tag="Legal" title="Privacy Policy"><p>Last updated: December 5, 2026. This policy describes what FreeTechCourses.com collects and why. It is written in plain language on purpose.</p></PageHero>
+  <section className="py-10 sm:py-14">
+    <div className="wrap max-w-3xl">
+      <div className={prose}>
+      
       <h2>What we collect</h2>
       <ul>
         <li><b>Reading lessons:</b> nothing. Course pages are public and readable without an account.</li>
@@ -30,6 +32,7 @@ export default function PrivacyView() {
       </ul>
       <h2>Your choices</h2>
       <p>If you have emailed us, you may ask us to delete that correspondence at any time via the Contact page.</p>
+      </div>
     </div>
   </section>
 

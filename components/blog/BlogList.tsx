@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import ArticleCard from "@/components/ArticleCard";
 import type { Article } from "@/lib/types";
+import { btnGhost, chip, empty, searchBox, searchInput } from "@/lib/ui";
 
 export type BlogItem = Article & { cat: string; courseTitle: string; skills: string };
 
@@ -20,32 +21,32 @@ export default function BlogList({ items, cats }: { items: BlogItem[]; cats: str
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter articles by track">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter articles by track">
         {cats.map((c) => (
-          <button key={c} className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
+          <button key={c} className={chip} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
         ))}
       </div>
-      <div className="catalog-tools" style={{ margin: "14px 0 18px" }}>
-        <label className="searchbox">
+      <div className="my-4 flex flex-wrap items-center gap-3">
+        <label className={searchBox}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles…" aria-label="Search articles" />
+          <input className={searchInput} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles…" aria-label="Search articles" />
         </label>
-        <span className="small" role="status">
-          {items.length} {items.length === 1 ? "article" : "articles"} published — only published articles are listed here
+        <span className="text-sm text-muted" role="status">
+          {items.length} {items.length === 1 ? "article" : "articles"} published. Only published articles are listed here.
         </span>
       </div>
       {list.length ? (
-        <div className="grid">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((a) => (
-            <ArticleCard key={a.id} a={a} />
+            <ArticleCard key={a.id} a={a} variant="list" />
           ))}
         </div>
       ) : (
-        <div className="empty">
-          <h3 style={{ marginBottom: 8 }}>No article matches that search</h3>
-          <p>Try a broader word — “AI”, “Python”, “privacy”, “SQL” — or clear the filters.</p>
-          <p style={{ marginTop: 14 }}>
-            <button className="btn btn-ghost" onClick={() => { setCat("All"); setQ(""); }}>Clear search &amp; filters</button>
+        <div className={empty}>
+          <h3 className="mb-2 text-lg font-bold text-heading">No article matches that search</h3>
+          <p>Try a broader word such as “AI”, “Python”, “privacy” or “SQL”, or clear the filters.</p>
+          <p className="mt-4">
+            <button className={btnGhost} onClick={() => { setCat("All"); setQ(""); }}>Clear search &amp; filters</button>
           </p>
         </div>
       )}

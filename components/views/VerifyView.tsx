@@ -1,28 +1,27 @@
-import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import { prose } from "@/lib/ui";
 export default function VerifyView() {
   return (
     <>
-  <section className="block">
-    <div className="wrap">
-      <div className="sec-head">
-        <span className="tag">Editorial standard</span>
-        <h2>How every lesson is checked</h2>
-        <p>Our December 2026 analysis of 15 platforms found the same failure everywhere: content goes stale silently, authors are anonymous, and nobody publishes a freshness promise. This page is our promise, in public.</p>
+  <PageHero tag="Editorial standard" title="How every lesson is checked">
+    <p>Our December 2026 analysis of 15 platforms found the same failure everywhere: content goes stale silently, authors are anonymous, and nobody publishes a freshness promise. This page is our promise, in public.</p>
+  </PageHero>
+  <section className="py-10 sm:py-14">
+    <div className="wrap max-w-4xl">
+      <div className="mb-10 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-card"><h3 className="mb-2 text-lg font-bold text-heading">1 · An accountable editor, real sources</h3><p className="text-[.95rem] leading-relaxed text-muted">Every lesson is written by Cooper, this site’s editor and author, and cites the official documentation, standard or paper it relies on. No anonymous content, no copied material, no answer dumps.</p></div>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-card"><h3 className="mb-2 text-lg font-bold text-heading">2 · Checked against sources, by the editor</h3><p className="text-[.95rem] leading-relaxed text-muted">Before a lesson publishes, the editor works through it against the official documentation it cites — running the code and following the steps where the lesson has them. If the steps don’t produce the promised result, the lesson doesn’t ship. This site does not claim an independent second reviewer: writing and checking are both the editor’s work, credited honestly by role — see “No invented credentials” below.</p></div>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-card"><h3 className="mb-2 text-lg font-bold text-heading">3 · Version-pinned and dated</h3><p className="text-[.95rem] leading-relaxed text-muted">AI tools change constantly, so each lesson names the tool or model version it was tested on and carries a “last reviewed” date. You always know how current what you’re reading is.</p></div>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-card"><h3 className="mb-2 text-lg font-bold text-heading">4 · Quarterly re-verification</h3><p className="text-[.95rem] leading-relaxed text-muted">AI-track lessons are scheduled for re-checking every quarter. The site launched on December 4, 2026, so the first quarterly re-check is due in March 2027 — no completed cycle is claimed before then. Corrections go in the public log on this page; a lesson that can’t be re-checked is flagged or retired — the opposite of leaving a stale certification live for years.</p></div>
       </div>
-      <div className="verify-grid" style={{ marginBottom: "34px" }}>
-        <div className="vcard" style={{ background: "var(--surface)", borderColor: "var(--line)" }}><h3 style={{ color: "var(--ink)" }}>1 · An accountable editor, real sources</h3><p style={{ color: "var(--muted)" }}>Every lesson is written by Cooper, this site’s editor and author, and cites the official documentation, standard or paper it relies on. No anonymous content, no copied material, no answer dumps.</p></div>
-        <div className="vcard" style={{ background: "var(--surface)", borderColor: "var(--line)" }}><h3 style={{ color: "var(--ink)" }}>2 · Checked against sources, by the editor</h3><p style={{ color: "var(--muted)" }}>Before a lesson publishes, the editor works through it against the official documentation it cites — running the code and following the steps where the lesson has them. If the steps don’t produce the promised result, the lesson doesn’t ship. This site does not claim an independent second reviewer: writing and checking are both the editor’s work, credited honestly by role — see “No invented credentials” below.</p></div>
-        <div className="vcard" style={{ background: "var(--surface)", borderColor: "var(--line)" }}><h3 style={{ color: "var(--ink)" }}>3 · Version-pinned and dated</h3><p style={{ color: "var(--muted)" }}>AI tools change constantly, so each lesson names the tool or model version it was tested on and carries a “last reviewed” date. You always know how current what you’re reading is.</p></div>
-        <div className="vcard" style={{ background: "var(--surface)", borderColor: "var(--line)" }}><h3 style={{ color: "var(--ink)" }}>4 · Quarterly re-verification</h3><p style={{ color: "var(--muted)" }}>AI-track lessons are scheduled for re-checking every quarter. The site launched on December 4, 2026, so the first quarterly re-check is due in March 2027 — no completed cycle is claimed before then. Corrections go in the public log on this page; a lesson that can’t be re-checked is flagged or retired — the opposite of leaving a stale certification live for years.</p></div>
-      </div>
-      <div className="prose" style={{ marginBottom: "34px" }}>
+      <div className={`${prose} mb-10`}>
         <h2>Our image standard — and what the competitor research showed</h2>
         <p>In December 2026 we audited how the top free course providers use images — freeCodeCamp and Coursera checked live on December 4, 2026; Khan Academy, Codecademy, edX, Udemy, Microsoft Learn, Kaggle, Hugging Face Learn and Elements of AI from indexed pages and published design systems the same week. The pattern: every provider is consistent inside its own system, but almost none gives a learner a subject picture to choose by. That gap is what our image system is built to close.</p>
         <ul>
-          <li><b>freeCodeCamp</b> earns trust with a real photograph of learners and real, named alumni headshots — and uses <b>no course thumbnails at all</b>: its catalog is plain text links, so Python and HTML look identical in the list. <span className="muted">(Verified live, Dec 4, 2026; palette and rules from its public design handbook.)</span></li>
-          <li><b>Coursera</b> uses a real-photo hero and small square <b>partner-logo thumbnails</b> — cards are told apart by university, not by subject, and load as gray skeleton blocks. <span className="muted">(Verified live, Dec 4, 2026. Secondary guides disagree on its recommended thumbnail size — 1920×1080 vs 1125×632 — so we rely on neither.)</span></li>
-          <li><b>Kaggle Learn</b> runs its whole course list off <b>one header image</b> and text links; <b>Elements of AI</b> has just two course banners for two courses. <b>Codecademy</b> and <b>Microsoft Learn</b> are dark and graphic-led with almost no photographic course art — and Microsoft Learn moved its card imagery to SVG illustration as it scaled, because vector is the system that scales. <span className="muted">(Indexed pages, Dec 2026; Microsoft Learn's design account is a secondary source — its designer's own portfolio.)</span></li>
-          <li><b>Udemy</b> is inconsistent by design — every instructor designs their own thumbnail. Its marketplace rule (750×422px minimum, 16:9) is the strictest in the set, and its own standards ban text on course images, while independent guides recommend 3–5 words; both are reported here because the conflict is real — on our own site we follow the stricter reading: no titles baked into images. <span className="muted">(Index + 2026 thumbnail guides.)</span></li>
+          <li><b>freeCodeCamp</b> earns trust with a real photograph of learners and real, named alumni headshots — and uses <b>no course thumbnails at all</b>: its catalog is plain text links, so Python and HTML look identical in the list. <span className="text-muted">(Verified live, Dec 4, 2026; palette and rules from its public design handbook.)</span></li>
+          <li><b>Coursera</b> uses a real-photo hero and small square <b>partner-logo thumbnails</b> — cards are told apart by university, not by subject, and load as gray skeleton blocks. <span className="text-muted">(Verified live, Dec 4, 2026. Secondary guides disagree on its recommended thumbnail size — 1920×1080 vs 1125×632 — so we rely on neither.)</span></li>
+          <li><b>Kaggle Learn</b> runs its whole course list off <b>one header image</b> and text links; <b>Elements of AI</b> has just two course banners for two courses. <b>Codecademy</b> and <b>Microsoft Learn</b> are dark and graphic-led with almost no photographic course art — and Microsoft Learn moved its card imagery to SVG illustration as it scaled, because vector is the system that scales. <span className="text-muted">(Indexed pages, Dec 2026; Microsoft Learn's design account is a secondary source — its designer's own portfolio.)</span></li>
+          <li><b>Udemy</b> is inconsistent by design — every instructor designs their own thumbnail. Its marketplace rule (750×422px minimum, 16:9) is the strictest in the set, and its own standards ban text on course images, while independent guides recommend 3–5 words; both are reported here because the conflict is real — on our own site we follow the stricter reading: no titles baked into images. <span className="text-muted">(Index + 2026 thumbnail guides.)</span></li>
           <li><b>Google Skills</b> could not be verified live in this research — no official design page was found — and Hugging Face Learn's pages are JavaScript-rendered, so its row rests on secondary design-system summaries. We flag both rather than present them as checked fact.</li>
         </ul>
         <h2>The rules every image on this site now follows</h2>
@@ -35,7 +34,7 @@ export default function VerifyView() {
           <li><b>Licences we can name.</b> Any photographic image we add must come from a source whose license we record per image: Pexels (free commercial use, no attribution — license page verified live Dec 4, 2026), unDraw (free commercial use, recolourable SVG — license page verified live Dec 4, 2026), or Openverse filtered to CC0 only (verified live Dec 4, 2026). Unsplash's license page could not be opened during this research, so Unsplash images are not used until it is re-checked. No Google Image Search downloads, no competitor screenshots, ever.</li>
         </ul>
       </div>
-      <div className="prose">
+      <div className={prose}>
         <h2>What we will not do</h2>
         <ul>
           <li><b>No bait-and-switch “free”.</b> No first-module previews dressed up as free courses, and no paywall appearing part-way through a course — among the most common complaints about big platforms in 2026 roundups.</li>

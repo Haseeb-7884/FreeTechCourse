@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import CourseCard, { type CardCourse } from "./CourseCard";
+import { btnGhost, chip, empty, searchBox, searchInput } from "@/lib/ui";
 
 export type CatalogCourse = CardCourse & { skills: string };
 
@@ -33,16 +34,16 @@ export default function Catalog({ courses, cats }: { courses: CatalogCourse[]; c
 
   return (
     <>
-      <div className="catalog-toolbar">
-        <div className="catalog-toolbar-label">
-          <b>Browse by track</b>
-          <span>All courses are free — no card, ever</span>
+      <div className="mb-4 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <b className="text-heading">Browse by track</b>
+          <span className="text-sm text-muted">All courses are free — no card, ever</span>
         </div>
-        <div className="filters" role="group" aria-label="Filter by track">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by track">
           {cats.map((c) => (
             <button
               key={c}
-              className="chip"
+              className={chip}
               aria-pressed={cat === c}
               onClick={() => {
                 setCat(c);
@@ -53,11 +54,12 @@ export default function Catalog({ courses, cats }: { courses: CatalogCourse[]; c
             </button>
           ))}
         </div>
-        <div className="catalog-divider" aria-hidden="true"></div>
-        <div className="catalog-tools">
-          <label className="searchbox">
+        <div className="h-px bg-line" aria-hidden="true"></div>
+        <div className="flex flex-wrap items-stretch gap-3">
+          <label className={searchBox}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input
+              className={searchInput}
               type="search"
               value={q}
               onChange={(e) => {
@@ -68,9 +70,10 @@ export default function Catalog({ courses, cats }: { courses: CatalogCourse[]; c
               aria-label="Search courses"
             />
           </label>
-          <label className="catalog-level">
+          <label className="flex min-h-11 items-center gap-2 rounded-xl border-[1.5px] border-line bg-bg px-3.5 text-sm font-semibold text-muted max-sm:w-full">
             <span>Level</span>
             <select
+              className="min-h-11 flex-1 bg-transparent font-semibold text-ink outline-none"
               value={level}
               onChange={(e) => {
                 setLevel(e.target.value);
@@ -86,31 +89,31 @@ export default function Catalog({ courses, cats }: { courses: CatalogCourse[]; c
           </label>
         </div>
       </div>
-      <div className="result-bar" role="status">
+      <div className="my-4 text-sm leading-relaxed text-muted" role="status">
         {list.length} {list.length === 1 ? "course" : "courses"} found — {liveShown} published in full, free end to end · courses labeled “On hold” are uploaded level courses whose lessons stay locked while scheduled publishing is paused — interlinked, but not counted as published
       </div>
       {list.length > 0 ? (
         <>
-          <div className="grid">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, shown).map((c) => (
-              <CourseCard key={c.id} c={c} />
+              <CourseCard key={c.id} c={c} variant="list" />
             ))}
           </div>
           {shown < list.length && (
-            <div className="show-more">
-              <button className="btn btn-ghost" onClick={() => setShown((s) => s + PAGE)}>
+            <div className="mt-8 text-center">
+              <button className={btnGhost} onClick={() => setShown((s) => s + PAGE)}>
                 Show more courses ({list.length - shown} left)
               </button>
             </div>
           )}
         </>
       ) : (
-        <div className="empty">
-          <h3 style={{ marginBottom: 8 }}>No course matches that search</h3>
+        <div className={empty}>
+          <h3 className="mb-2 text-lg font-bold text-heading">No course matches that search</h3>
           <p>Try a broader word — “AI”, “Python”, “security”, “SQL” — or clear the filters.</p>
-          <p style={{ marginTop: 14 }}>
+          <p className="mt-4">
             <button
-              className="btn btn-ghost"
+              className={btnGhost}
               onClick={() => {
                 setCat("All");
                 setLevel("all");

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getCourse, isPaused, ladderFor } from "@/lib/data";
 import type { Course } from "@/lib/types";
+import { btnGhost, btnPrimary, panel } from "@/lib/ui";
 
 function opensNote(c: Course) {
-  return isPaused() ? `(on hold — publishing paused; planned ${c.rel})` : `(opens ${c.rel})`;
+  return isPaused() ? `(on hold: publishing paused; planned ${c.rel})` : `(opens ${c.rel})`;
 }
 
 export default function Ladder({ cid }: { cid: number }) {
@@ -16,46 +17,40 @@ export default function Ladder({ cid }: { cid: number }) {
   const next = ix < lad.stages.length - 1 ? getCourse(lad.stages[ix + 1]) : null;
   const course = getCourse(cid);
   return (
-    <div className="prog-wrap" style={{ margin: "0 0 20px" }}>
-      <b>{lad.name} path — Beginner → Intermediate → Advanced</b>
-      <p className="small" style={{ margin: "8px 0 0" }}>
-        This course is stage {ix + 1} of 3 in the {lad.name} ladder — three separate, finishable courses linked as one journey, the structure Coursera, Codecademy and Kaggle use for levelled subjects.
-        {allLive ? "" : " Every stage of this ladder is uploaded and linked here; a stage whose lessons have not opened yet is labeled with its opening date and is not counted as published — its page shows the full outline and project."}
+    <div className={panel}>
+      <b className="text-heading">{lad.name} path: Beginner → Intermediate → Advanced</b>
+      <p className="mt-2 text-sm text-muted">
+        This course is stage {ix + 1} of 3 in the {lad.name} ladder: three separate, finishable courses linked as one journey, the structure Coursera, Codecademy and Kaggle use for levelled subjects.
+        {allLive ? "" : " Every stage of this ladder is uploaded and linked here; a stage whose lessons have not opened yet is labeled with its opening date and is not counted as published. Its page shows the full outline and project."}
       </p>
-      <p style={{ margin: "12px 0 0", display: "flex", flexWrap: "wrap", gap: "8px 12px", alignItems: "center" }}>
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         {stages.map((s, i) => (
-          <span key={s.id} style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
+          <span key={s.id} className="inline-flex items-center gap-2">
             {s.id === cid ? (
-              <span style={{ fontWeight: 800, color: "var(--green-d)" }}>
+              <span className="font-extrabold text-brand-d">
                 {i + 1}. {s.level}
-                {!s.live && <span style={{ fontWeight: 500, fontSize: ".82em" }}> {opensNote(s)}</span>}
+                {!s.live && <span className="text-[.82em] font-medium"> {opensNote(s)}</span>}
               </span>
             ) : (
-              <Link
-                href={`/courses/${s.id}`}
-                style={{ fontWeight: 600, color: "var(--muted)", textUnderlineOffset: 3 }}
-                aria-label={`Go to stage ${i + 1} of this ladder: ${s.t}`}
-              >
+              <Link href={`/courses/${s.id}`} className="font-semibold text-muted underline underline-offset-4 hover:text-brand-d" aria-label={`Go to stage ${i + 1} of this ladder: ${s.t}`}>
                 {i + 1}. {s.level}
-                {!s.live && <span style={{ fontWeight: 500, fontSize: ".82em" }}> {opensNote(s)}</span>}
+                {!s.live && <span className="text-[.82em] font-medium"> {opensNote(s)}</span>}
               </Link>
             )}
-            {i < stages.length - 1 && <span aria-hidden="true" style={{ color: "var(--muted)" }}>→</span>}
+            {i < stages.length - 1 && <span aria-hidden="true" className="text-muted">→</span>}
           </span>
         ))}
       </p>
-      {course?.pre && (
-        <p className="small" style={{ margin: "10px 0 0" }}><b>Prerequisites:</b> {course.pre}</p>
-      )}
+      {course?.pre && <p className="mt-2.5 text-sm text-muted"><b className="text-ink">Prerequisites:</b> {course.pre}</p>}
       {(prev || next) && (
-        <p style={{ margin: "14px 0 0", display: "flex", flexWrap: "wrap", gap: 10 }}>
+        <p className="mt-3.5 flex flex-wrap gap-2.5">
           {prev && (
-            <Link className="btn btn-ghost" href={`/courses/${prev.id}`}>
+            <Link className={btnGhost} href={`/courses/${prev.id}`}>
               ← Previous level: {prev.t}{prev.live ? "" : " " + opensNote(prev)}
             </Link>
           )}
           {next && (
-            <Link className="btn btn-primary" href={`/courses/${next.id}`}>
+            <Link className={btnPrimary} href={`/courses/${next.id}`}>
               Next level: {next.t}{next.live ? "" : " " + opensNote(next)} →
             </Link>
           )}
